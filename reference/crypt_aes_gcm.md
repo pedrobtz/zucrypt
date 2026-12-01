@@ -116,11 +116,11 @@ to derive a key from a password.
 key <- crypt_rand_bytes(32)
 sealed <- crypt_aes_gcm_encrypt(charToRaw("attack at dawn"), key)
 sealed
-#>  [1] 8d d5 fb d7 29 a0 37 25 15 bd 9c 2a 2e c0
+#>  [1] f8 5a 9d 8a 51 ff 66 16 44 84 ea c1 25 d9
 #> attr(,"iv")
-#>  [1] 9c e3 bf 34 5e d6 41 1f 97 9e fa fc
+#>  [1] c3 77 48 e7 90 82 80 8d 1d 4e c9 b3
 #> attr(,"tag")
-#>  [1] 3b 52 1b e1 d6 56 67 3e bb 13 97 4d 0d 71 57 ce
+#>  [1] e8 f3 2b 04 f1 68 b7 c6 32 05 47 5c 97 e7 47 b6
 
 rawToChar(crypt_aes_gcm_decrypt(sealed, key))
 #> [1] "attack at dawn"
