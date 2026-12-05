@@ -237,7 +237,7 @@ draws them from the operating system’s cryptographic source:
 ``` r
 
 crypt_rand_bytes(16)
-#>  [1] 6e 67 98 07 5c 22 18 a5 05 83 b6 d0 34 5f 56 1c
+#>  [1] 12 bf 1e 83 32 2e 27 73 42 55 d8 59 78 d3 71 00
 ```
 
 R’s own random number generator is not involved, so
@@ -268,11 +268,11 @@ nonce is drawn fresh for each message unless you supply one:
 key <- crypt_rand_bytes(32)
 sealed <- crypt_aes_gcm_encrypt(charToRaw("meet at noon"), key)
 sealed
-#>  [1] 44 c5 ee 6c 07 b3 9b 6e a8 7c 81 f6
+#>  [1] 40 de 13 77 d4 21 20 a6 a3 5b dd d8
 #> attr(,"iv")
-#>  [1] d2 15 3c d5 8b c2 f3 e6 6f 35 ee 55
+#>  [1] da dd 6f a1 b0 75 38 22 bf aa 42 4c
 #> attr(,"tag")
-#>  [1] b3 ec 50 e5 0d 85 32 b3 ce b4 bb 26 0c 92 ef 8b
+#>  [1] 4a 39 84 63 1f 3f fc 71 a3 55 65 a1 c1 91 f5 c8
 ```
 
 [`crypt_aes_gcm_decrypt()`](https://pedrobtz.github.io/zucrypt/reference/crypt_aes_gcm.md)
@@ -377,13 +377,13 @@ key
 #> [2048-bit rsa private key]
 cat(crypt_write_pem(key$pubkey))
 #> -----BEGIN PUBLIC KEY-----
-#> MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwwih5JM95NwpgRc6WRax
-#> 2hhuNLGlC8LpBB+K+AM2Hj1/NLK4fjGY6lTFov/lCx2BuX0ABXeWeifE/ApTDRCK
-#> g8lCsgBVy35o+Gol6kMmDaSiY9XpmSzCeaLpnE9ZeaJ3uXlkkLYtPHDKxYIoud12
-#> RU038IICP5oRgHYCau5eZAZIRevZbSd/9EF3OnuVXh3qT0RbVN2z2cl+nEkErbdl
-#> Pw9tswbXt/qZTEoSk9poVP7HdOM5iNveuP38XZ2CqbPNWBiLSCdUF6sgYjH5nTsM
-#> O0+LLAjeNl461vs2W7BFMEI4KbbdOWf03BZqfg7JGKwiv94yjda0HPbKDnBfwZ3y
-#> 3QIDAQAB
+#> MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmzjggLVBs98IdarE6LtF
+#> E4RSunmQtlv4CKigxG4kUaXZ9jCNqsTT2GwzDW063i1+i4iIy2WnWfP/zh5WIHgd
+#> H7mnNoDcvLJfzCUc7J0JUx4ZcAzfttBMsdSQ2DIF3/MkSKfrB6/6Ko/WNPF8gqQ/
+#> wPM8HGQFYbKPFyutnrHRwrwgNiU38Mg9y2YXOH2n+ZZ6yZo+S8FGwXViccb4q9AA
+#> bKGT5h0mNX7+tF9r+ucINxLmb8xcYRRnWrGLxkt5dm3ym8abD5t0lBQD5TKJhHg3
+#> 4TuRTPQoMHJWVWNue6GgNNEzegY49cxxQwNe6G+ERY77QHQzfk4GvwZTOFfIwDJC
+#> ewIDAQAB
 #> -----END PUBLIC KEY-----
 ```
 

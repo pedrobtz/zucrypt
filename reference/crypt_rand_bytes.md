@@ -56,11 +56,11 @@ is one.
 
 ``` r
 crypt_rand_bytes(16)
-#>  [1] ea 45 56 5a a4 07 05 05 bf 25 18 8b b8 df 37 0d
+#>  [1] fc 99 7b 41 44 7f fe 00 9f 89 87 3b b2 29 c3 d7
 
 # A 256-bit key, printed as hex.
 crypt_hex(crypt_rand_bytes(32))
-#> [1] "2fc8c1faf451368c53024f0da9b8ba74adfad8f7839a3bffb2a3f474367cf12e"
+#> [1] "6a922aed67aebd6eea04e8cc000f742a37d9c87f6826e08d61b9dc27477bcd02"
 
 # set.seed() does not repeat it.
 set.seed(1)

@@ -2,6 +2,8 @@
 
 ## zucrypt 0.1.1
 
+CRAN release: 2026-12-01
+
 Additions only, for `zujwt`: randomness, AES-GCM, PBKDF2, RSA and key
 I/O, EC keys, ECDSA, ECDH and X25519, in an `openssl`-shaped layer. Each
 C function is appended to the archive and the registered table: ABI 1 is

@@ -73,7 +73,7 @@ material of a private key is wiped when the object is garbage collected."></head
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>RSA Keys</h1>
-      <small class="dont-index">Source: <a href="https://github.com/pedrobtz/zucrypt/blob/main/R/pkey.R" class="external-link"><code>R/pkey.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/pedrobtz/zucrypt/blob/0.1.1/R/pkey.R" class="external-link"><code>R/pkey.R</code></a></small>
       <div class="d-none name"><code>crypt_rsa_keys.Rd</code></div>
     </div>
 
@@ -221,13 +221,13 @@ unless you name them.</p>
 <span class="r-in"><span><span class="va">pem</span> <span class="op">&lt;-</span> <span class="fu">crypt_write_pem</span><span class="op">(</span><span class="va">key</span><span class="op">$</span><span class="va">pubkey</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="va">pem</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> -----BEGIN PUBLIC KEY-----</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoy6ykzcmqvyjjcmPigEv</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> U0AKkM079q/eZwfngXYSJcTuDRuKCiOVF2AnWYTxjTImjoFulyRRJrTMpghbwHZA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> mD2jQEzrobZjQS6xPBOBcvXPTedSrMRmpDxTQBMjBoXZvdYCLtU7J2pNG1DhZV45</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> FFf3pzq9iRVi1mzg7jQF49FI3GU3BIqXVRCI4lw1tIZBU5DwVd1yAZTENf1IOfC+</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> oVYzRqlzbtHy0SSJCR9cMRwcty01G9CxJvfAMz6/rDv+DEvsdlDgkX5a63VwWt2q</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> eMHYWQcXXhdphkmVb8BKqwHidGkIVO41xtiBVuEt/+F0wh2JRsDe8fWO8MZJNVRm</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ewIDAQAB</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArj0UrbYOfMrfAo8lUGci</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> up/9F5pmbpHOsc46yZUg0JDkzfrX0xa0BWCIkicZRTYNHr6bEo3zUgyHIiuFo0Ux</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4v6/QeyVaaEIprb0UDaQ8z7HPwHx7zLt+iSzhZhzYnAx9WollbtKoIzPVtKjcsQR</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4WCK3c9/EQZGilpOQ3fWsW14dsx8q/TxPvfs1UdTzmvftuDaqPiydF7WmV8hBiND</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> aYWUJGuNCCxJo6iCoiyAlCVzPgMN8pwJadRRqeX7xG4WBf10QXW4Fj60ZcysjCya</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> XbAixVi95Z99XI+bnYNc1LWMdHrXt/tmWGV9mtVf+gTCPhbeHCuGufNPwOb0XkaD</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> bwIDAQAB</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> -----END PUBLIC KEY-----</span>
 <span class="r-in"><span><span class="va">pub</span> <span class="op">&lt;-</span> <span class="fu">crypt_read_pubkey</span><span class="op">(</span><span class="va">pem</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>

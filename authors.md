@@ -20,7 +20,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/pedrobtz/zucrypt/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/pedrobtz/zucrypt/blob/0.1.1/DESCRIPTION)
 
 Baltazar P (2026). *zucrypt: Cryptography Without System Dependencies*.
 R package version 0.1.1, <https://github.com/pedrobtz/zucrypt>.
