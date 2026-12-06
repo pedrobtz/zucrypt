@@ -21,7 +21,7 @@ or associated data, a truncated tag and a wrong key all fail the same way."></he
 
     <a class="navbar-brand me-2" href="../index.html">zucrypt</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,7 +49,7 @@ or associated data, a truncated tag and a wrong key all fail the same way."></he
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>AES-GCM Authenticated Encryption</h1>
-      <small class="dont-index">Source: <a href="https://github.com/pedrobtz/zucrypt/blob/0.1.1/R/aead.R" class="external-link"><code>R/aead.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/pedrobtz/zucrypt/blob/main/R/aead.R" class="external-link"><code>R/aead.R</code></a></small>
       <div class="d-none name"><code>crypt_aes_gcm.Rd</code></div>
     </div>
 
@@ -167,11 +167,11 @@ derive a key from a password.</p></div>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">key</span> <span class="op">&lt;-</span> <span class="fu"><a href="crypt_rand_bytes.html">crypt_rand_bytes</a></span><span class="op">(</span><span class="fl">32</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">sealed</span> <span class="op">&lt;-</span> <span class="fu">crypt_aes_gcm_encrypt</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rawConversion.html" class="external-link">charToRaw</a></span><span class="op">(</span><span class="st">"attack at dawn"</span><span class="op">)</span>, <span class="va">key</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">sealed</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] a2 17 63 94 9c fd f2 6b a6 64 fb bd 67 31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] e2 0a 47 57 8c 4d 29 c8 82 68 0c 7d 84 55</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"iv")</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 0e af 4e f7 55 5f 8d 28 82 91 04 48</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] b2 18 aa 66 66 32 58 0e 82 55 d7 e0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"tag")</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] b4 e4 45 b9 e0 43 29 3e 05 ab ff 83 43 3b 09 6a</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 11 55 06 2a 35 4c 31 e0 3f 84 e1 bd b9 a1 1c 2d</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/rawConversion.html" class="external-link">rawToChar</a></span><span class="op">(</span><span class="fu">crypt_aes_gcm_decrypt</span><span class="op">(</span><span class="va">sealed</span>, <span class="va">key</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "attack at dawn"</span>

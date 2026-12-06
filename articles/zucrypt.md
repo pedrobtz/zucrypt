@@ -237,7 +237,7 @@ draws them from the operating system’s cryptographic source:
 ``` r
 
 crypt_rand_bytes(16)
-#>  [1] 12 bf 1e 83 32 2e 27 73 42 55 d8 59 78 d3 71 00
+#>  [1] 95 fd 48 ee 02 9c d1 8f c7 5b 5f 6f 7a fb f8 1e
 ```
 
 R’s own random number generator is not involved, so
@@ -268,11 +268,11 @@ nonce is drawn fresh for each message unless you supply one:
 key <- crypt_rand_bytes(32)
 sealed <- crypt_aes_gcm_encrypt(charToRaw("meet at noon"), key)
 sealed
-#>  [1] 40 de 13 77 d4 21 20 a6 a3 5b dd d8
+#>  [1] 7f f9 14 41 12 e3 3a a7 40 20 0b 2a
 #> attr(,"iv")
-#>  [1] da dd 6f a1 b0 75 38 22 bf aa 42 4c
+#>  [1] 15 c7 b4 d4 62 72 16 b8 bb ca a2 c9
 #> attr(,"tag")
-#>  [1] 4a 39 84 63 1f 3f fc 71 a3 55 65 a1 c1 91 f5 c8
+#>  [1] 66 77 93 a7 4d bd fa e9 2f 01 43 1f 30 c9 b7 aa
 ```
 
 [`crypt_aes_gcm_decrypt()`](https://pedrobtz.github.io/zucrypt/reference/crypt_aes_gcm.md)
@@ -346,7 +346,7 @@ file that says what was meant to be compiled:
 str(crypt_info())
 #> List of 5
 #>  $ version    :Classes 'package_version', 'numeric_version'  hidden list of 1
-#>   ..$ : int [1:3] 0 1 1
+#>   ..$ : int [1:4] 0 1 1 9000
 #>  $ abi_version: int 1
 #>  $ algorithms : chr [1:4] "sha1" "sha256" "sha384" "sha512"
 #>  $ vendored   :'data.frame': 1 obs. of  2 variables:
@@ -377,12 +377,12 @@ key
 #> [2048-bit rsa private key]
 cat(crypt_write_pem(key$pubkey))
 #> -----BEGIN PUBLIC KEY-----
-#> MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmzjggLVBs98IdarE6LtF
-#> E4RSunmQtlv4CKigxG4kUaXZ9jCNqsTT2GwzDW063i1+i4iIy2WnWfP/zh5WIHgd
-#> H7mnNoDcvLJfzCUc7J0JUx4ZcAzfttBMsdSQ2DIF3/MkSKfrB6/6Ko/WNPF8gqQ/
-#> wPM8HGQFYbKPFyutnrHRwrwgNiU38Mg9y2YXOH2n+ZZ6yZo+S8FGwXViccb4q9AA
-#> bKGT5h0mNX7+tF9r+ucINxLmb8xcYRRnWrGLxkt5dm3ym8abD5t0lBQD5TKJhHg3
-#> 4TuRTPQoMHJWVWNue6GgNNEzegY49cxxQwNe6G+ERY77QHQzfk4GvwZTOFfIwDJC
+#> MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAm1/ITPSeSWuq4BCwCy2m
+#> 3LshHO5urK5sSUe4/St2rV5qRJfxOUjHDfI9lW32lLd+VNV75jZ8WlMv9u12qK6n
+#> /ACzJcksfptWy+xhCA7nt9EyxJDNpdzIuxXEiJw5gXni83OWPDyMul5KPN0i+swS
+#> +MvoiQ8AHgDxjxHf3ruxpS/Euk/8Uk6euWvZTFAKnY4SHzet3/go1Fy7aKigp6oK
+#> 1v2LaNbYY3LD4sO6xItiBw6C64zSJqdJiHuOmRvR7JMcyKqlTxgZK0alF88q0Kp2
+#> PevYEWdObRwRWA6bZjUIo+ks5p/Qedtql3WxLaO4VfmOv2USp5O4WFEPo5qZDVIk
 #> ewIDAQAB
 #> -----END PUBLIC KEY-----
 ```
