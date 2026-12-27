@@ -288,7 +288,7 @@ simply not equal.</p>
 cryptographic source:</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/crypt_rand_bytes.html">crypt_rand_bytes</a></span><span class="op">(</span><span class="fl">16</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  [1] 95 fd 48 ee 02 9c d1 8f c7 5b 5f 6f 7a fb f8 1e</span></span></code></pre></div>
+<span><span class="co">#&gt;  [1] fa 87 40 9d 7f ba 17 d1 ee e4 f7 d6 cb 69 2a c5</span></span></code></pre></div>
 <p>R’s own random number generator is not involved, so
 <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code> does not make it repeat, and drawing bytes does
 not disturb a simulation that relies on <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code>:</p>
@@ -312,11 +312,11 @@ message unless you supply one:</p>
 <code class="sourceCode R"><span><span class="va">key</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/crypt_rand_bytes.html">crypt_rand_bytes</a></span><span class="op">(</span><span class="fl">32</span><span class="op">)</span></span>
 <span><span class="va">sealed</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/crypt_aes_gcm.html">crypt_aes_gcm_encrypt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rawConversion.html" class="external-link">charToRaw</a></span><span class="op">(</span><span class="st">"meet at noon"</span><span class="op">)</span>, <span class="va">key</span><span class="op">)</span></span>
 <span><span class="va">sealed</span></span>
-<span><span class="co">#&gt;  [1] 7f f9 14 41 12 e3 3a a7 40 20 0b 2a</span></span>
+<span><span class="co">#&gt;  [1] 94 21 a3 0a b0 fa fc 8a de d2 68 33</span></span>
 <span><span class="co">#&gt; attr(,"iv")</span></span>
-<span><span class="co">#&gt;  [1] 15 c7 b4 d4 62 72 16 b8 bb ca a2 c9</span></span>
+<span><span class="co">#&gt;  [1] 0e cb 01 d4 93 86 af 03 bf 9d ec 48</span></span>
 <span><span class="co">#&gt; attr(,"tag")</span></span>
-<span><span class="co">#&gt;  [1] 66 77 93 a7 4d bd fa e9 2f 01 43 1f 30 c9 b7 aa</span></span></code></pre></div>
+<span><span class="co">#&gt;  [1] 35 0e cb 16 65 c1 c8 4e 44 35 e2 3c 53 5d 94 0e</span></span></code></pre></div>
 <p><code><a href="../reference/crypt_aes_gcm.html">crypt_aes_gcm_decrypt()</a></code> reads the nonce and tag back
 from those attributes, checks the tag, and only then returns the
 plaintext:</p>
@@ -404,13 +404,13 @@ them:</p>
 <span><span class="co">#&gt; [2048-bit rsa private key]</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="../reference/crypt_rsa_keys.html">crypt_write_pem</a></span><span class="op">(</span><span class="va">key</span><span class="op">$</span><span class="va">pubkey</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; -----BEGIN PUBLIC KEY-----</span></span>
-<span><span class="co">#&gt; MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAm1/ITPSeSWuq4BCwCy2m</span></span>
-<span><span class="co">#&gt; 3LshHO5urK5sSUe4/St2rV5qRJfxOUjHDfI9lW32lLd+VNV75jZ8WlMv9u12qK6n</span></span>
-<span><span class="co">#&gt; /ACzJcksfptWy+xhCA7nt9EyxJDNpdzIuxXEiJw5gXni83OWPDyMul5KPN0i+swS</span></span>
-<span><span class="co">#&gt; +MvoiQ8AHgDxjxHf3ruxpS/Euk/8Uk6euWvZTFAKnY4SHzet3/go1Fy7aKigp6oK</span></span>
-<span><span class="co">#&gt; 1v2LaNbYY3LD4sO6xItiBw6C64zSJqdJiHuOmRvR7JMcyKqlTxgZK0alF88q0Kp2</span></span>
-<span><span class="co">#&gt; PevYEWdObRwRWA6bZjUIo+ks5p/Qedtql3WxLaO4VfmOv2USp5O4WFEPo5qZDVIk</span></span>
-<span><span class="co">#&gt; ewIDAQAB</span></span>
+<span><span class="co">#&gt; MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuDgqDeL72+fwB/7mLcty</span></span>
+<span><span class="co">#&gt; 37dov8n/uzjUdpLzfhiIpL1j1T1vr8xU+VvP6xQfoD5ffr9MwwlQxNL3aqsJPi1Q</span></span>
+<span><span class="co">#&gt; 4c7/Q4qcZ9nk9t9zutgmuPGpoJc/dfUGucbQyAGyD5yU119tATgW/qh64uRV+Jny</span></span>
+<span><span class="co">#&gt; wefEXgfIDpVkZ4pDfFx/6H0MZbpxdQ77dh/OSNrx317sIN149i1godFIPX34HMlW</span></span>
+<span><span class="co">#&gt; GqG+Me8mwf0hHm0LGmeMO0z4YTjenQ0tSCurj2D6M6xpeuNkmpNQ6GklNHXqlwaO</span></span>
+<span><span class="co">#&gt; I325W9mTWTJfRiz8OzIx4Py94W0c3dsNhwjCbzn1gb0ttcnpY1z631C9Cb09xZYg</span></span>
+<span><span class="co">#&gt; AQIDAQAB</span></span>
 <span><span class="co">#&gt; -----END PUBLIC KEY-----</span></span></code></pre></div>
 <p>A signature covers a digest of the data. <code>hash</code> names the
 digest function, as in <code>openssl</code>:</p>
