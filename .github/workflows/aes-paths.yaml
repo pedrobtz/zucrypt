@@ -32,9 +32,10 @@ on:
   # and the schedule checks main (r-actions README, "Pushes to main").
   schedule:
     - cron: "33 19 * * 6"
+  # On a pull request, only `full-ci` runs this, once; a push does not
+  # (ci.md, Lean PRs).
   pull_request:
-    # `labeled`/`unlabeled` so that adding or removing a CI label reruns it.
-    types: [opened, synchronize, reopened, labeled, unlabeled]
+    types: [labeled]
   workflow_dispatch:
 
 name: aes-paths.yaml
@@ -47,10 +48,8 @@ jobs:
     # Labels are in the event, so this skips without a runner (ci.md).
     if: >-
       github.event_name != 'pull_request'
-      || contains(github.event.pull_request.labels.*.name, 'full-ci')
-      || !(contains(github.event.pull_request.labels.*.name, 'ci:docs')
-        || contains(github.event.pull_request.labels.*.name, 'ci:minimal')
-        || contains(github.event.pull_request.labels.*.name, 'skip-ci:aes-paths'))
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/changes.yml@v1
     with:
       name: aes-paths
