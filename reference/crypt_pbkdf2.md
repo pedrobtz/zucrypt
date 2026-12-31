@@ -77,8 +77,8 @@ which takes the key this derives.
 salt <- crypt_rand_bytes(16)
 key <- crypt_pbkdf2(charToRaw("correct horse"), salt, iterations = 10000)
 key
-#>  [1] d4 1a 64 fe 1c 3e a5 d5 00 05 b4 e0 6e 9d b1 26 ef 47 bc d4 a9 f7 c0 fe 39
-#> [26] 66 80 db 1d c6 b8 5b
+#>  [1] 1f d8 51 dc 49 42 f7 14 26 03 32 5d 20 ab a8 26 3c 84 3a 3e 4e 5d 9a 6f c8
+#> [26] c4 c5 fd db a0 26 ea
 
 # RFC 6070, test case 2.
 crypt_hex(crypt_pbkdf2(charToRaw("password"), charToRaw("salt"),
