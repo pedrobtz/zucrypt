@@ -11,7 +11,10 @@ on:
   # and the schedule checks main (r-actions README, "Pushes to main").
   schedule:
     - cron: "13 20 * * 6"
+  # On a pull request, only `full-ci` runs this, once; a push does not
+  # (ci.md, Lean PRs).
   pull_request:
+    types: [labeled]
   workflow_dispatch:
 
 name: native-checks.yaml
@@ -25,6 +28,10 @@ jobs:
   # and a signature that disagrees across them compiles happily under an
   # ordinary check and shows up at runtime as corruption.
   lto:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/lto.yml@v1
 
   # This is the first stage with R-facing C, so it is the first stage that can
@@ -43,6 +50,10 @@ jobs:
   # rather than setting this back to false: a boolean gate has one bad day in
   # it, and what happens on that day is that it goes to false and stays there.
   rchk:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/rchk.yml@v1
     with:
       fail-on-findings: true
@@ -54,6 +65,10 @@ jobs:
   # it: every allocation triggers a collection, so a context that is reachable
   # only from an unprotected local is collected while still in use.
   gctorture:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/gctorture.yml@v1
 
   # Memory safety, once there is a suite that reaches it -- which there now is:
@@ -101,6 +116,10 @@ jobs:
   # the input here and the one there -- once r-actions resolves the path
   # inside the container. The fix belongs there, not in this repository.
   sanitizers:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/sanitizers.yml@v1
     with:
       asan: true
@@ -111,6 +130,10 @@ jobs:
   # stranded when R_CheckUserInterrupt() longjmps past the free below it. A
   # total with no stack is exactly what would not find it.
   valgrind:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/valgrind.yml@v1
     with:
       valgrind-opts: >-
@@ -131,6 +154,10 @@ jobs:
   #
   # Gating for the same reason and on the same evidence as rchk above.
   analyzers:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/analyzers.yml@v1
     with:
       exclude: src/vendor
@@ -142,10 +169,8 @@ jobs:
     # Labels are in the event, so this skips without a runner (ci.md).
     if: >-
       github.event_name != 'pull_request'
-      || contains(github.event.pull_request.labels.*.name, 'full-ci')
-      || !(contains(github.event.pull_request.labels.*.name, 'ci:docs')
-        || contains(github.event.pull_request.labels.*.name, 'ci:minimal')
-        || contains(github.event.pull_request.labels.*.name, 'skip-ci:layering'))
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/changes.yml@v1
     with:
       name: layering
@@ -170,6 +195,10 @@ jobs:
   # above reproduces. Full runs only: `quick`, which skips all three, on
   # pull requests; full on every other event.
   cran-special:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/cran-special.yml@v1
     with:
       profile: ${{ github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'full-ci') && 'quick' || 'full' }}

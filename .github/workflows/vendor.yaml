@@ -18,7 +18,10 @@ on:
   # and the schedule checks main (r-actions README, "Pushes to main").
   schedule:
     - cron: "33 20 * * 6"
+  # On a pull request, only `full-ci` runs this, once; a push does not
+  # (ci.md, Lean PRs).
   pull_request:
+    types: [labeled]
   workflow_dispatch:
 
 name: vendor.yaml
@@ -37,4 +40,8 @@ jobs:
   # against the 100-byte tarball limit, and inst/COPYRIGHTS against both the
   # licence and the (currently empty) patch set. See .agents/stage-1-spike.md.
   vendor:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/vendor.yml@v1
